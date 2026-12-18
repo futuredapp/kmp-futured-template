@@ -32,12 +32,12 @@ internal class DeepLinkResolverImpl : DeepLinkResolver {
             }
 
             ThirdScreenRegexWithQueryParam.toDeepLink(uri)?.let {
-                val argument = it.queryParameter("arg") ?: return null
+                val argument = it.queryParameter("arg") ?: return@run null
                 return@run DeepLinkDestination.ThirdScreen(argument)
             }
 
             ThirdScreenRegexWithPathParam.toDeepLink(uri)?.let {
-                val argument = it.pathParameter("arg") ?: return null
+                val argument = it.pathParameter("arg") ?: return@run null
                 return@run DeepLinkDestination.ThirdScreen(argument)
             }
         }
