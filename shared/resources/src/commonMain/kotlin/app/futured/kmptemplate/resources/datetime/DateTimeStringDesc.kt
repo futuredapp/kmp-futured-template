@@ -54,4 +54,7 @@ fun Instant.desc(pattern: String) = StringDesc.Companion.DateTime(this, pattern)
  * See [Android docs](https://developer.android.com/reference/android/icu/text/SimpleDateFormat)
  * See [iOS docs](https://developer.apple.com/documentation/foundation/dateformatter)
  */
-expect class DateTimeStringDesc(instant: Instant, pattern: String) : StringDesc
+expect class DateTimeStringDesc(
+    instant: Instant,
+    pattern: String,
+) : StringDesc

@@ -37,24 +37,37 @@ sealed interface HomeConfig {
     data object Second : HomeConfig
 
     @Serializable
-    data class Third(val args: ThirdScreenArgs) : HomeConfig
+    data class Third(
+        val args: ThirdScreenArgs,
+    ) : HomeConfig
 }
 
 @Serializable
 sealed interface HomeSheetConfig {
 
     @Serializable
-    data class Picker(val pickerType: PickerType, val args: PickerArgs) : HomeSheetConfig
+    data class Picker(
+        val pickerType: PickerType,
+        val args: PickerArgs,
+    ) : HomeSheetConfig
 }
 
 sealed interface HomeChild {
 
-    data class First(val screen: FirstScreen) : HomeChild
-    data class Second(val screen: SecondScreen) : HomeChild
-    data class Third(val screen: ThirdScreen) : HomeChild
+    data class First(
+        val screen: FirstScreen,
+    ) : HomeChild
+    data class Second(
+        val screen: SecondScreen,
+    ) : HomeChild
+    data class Third(
+        val screen: ThirdScreen,
+    ) : HomeChild
 }
 
 sealed interface HomeSheetChild {
 
-    data class Picker(val screen: PickerScreen) : HomeSheetChild
+    data class Picker(
+        val screen: PickerScreen,
+    ) : HomeSheetChild
 }
