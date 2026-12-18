@@ -140,6 +140,12 @@ if (confirmBuild()) {
 
 // endregion
 
+// region Remaining setup steps
+
+printProjectSetupSteps()
+
+// endregion
+
 // region Functions
 
 fun renameGradleSubproject(subproject: String, appPackage: String) {
@@ -257,6 +263,33 @@ fun readInput(): UserInput {
         ?: error("Invalid app identifier")
 
     return UserInput(appName, packageName, iosBetaAppId)
+}
+
+/**
+ * Lists every `PROJECT-SETUP:` comment left in the project: the manual steps that finish the setup.
+ */
+fun printProjectSetupSteps() {
+    val marker = "PROJECT-SETUP:"
+    val textExtensions = setOf("kt", "kts", "swift", "yml", "yaml", "pro", "xml", "toml", "properties")
+    val skippedDirectories = setOf(".git", ".gradle", ".idea", ".build", "build", "DerivedData")
+    val steps = File(".").walkTopDown()
+        .onEnter { directory -> directory.name !in skippedDirectories }
+        .filter { file -> file.isFile && file.extension in textExtensions }
+        .sortedBy { file -> file.invariantSeparatorsPath }
+        .flatMap { file ->
+            file.readLines().mapIndexedNotNull { index, line ->
+                if (marker in line) "${file.invariantSeparatorsPath.removePrefix("./")}:${index + 1}  ${line.trim()}" else null
+            }
+        }
+        .toList()
+
+    println()
+    if (steps.isEmpty()) {
+        println("No $marker steps left.")
+        return
+    }
+    println("Finish the setup: resolve each $marker comment and delete it.")
+    steps.forEach(::println)
 }
 
 fun confirmBuild(): Boolean {

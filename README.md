@@ -289,6 +289,9 @@ The shell wrapper automatically ensures Kotlin is installed via SDKMAN if needed
 ./init_template.sh
 ```
 
+The script ends with a list of the remaining manual steps: every `PROJECT-SETUP:` comment in the project.
+Resolve each step and delete its comment. To see the list again, search the project for `PROJECT-SETUP:`.
+
 #### Note on iOS
 
 The Swift Package XCFramework has to be build manually for the first time using `./gradlew assembleAndCopyDebugSwiftPackage` in order for XCode to resolve Swift Package as being valid.
