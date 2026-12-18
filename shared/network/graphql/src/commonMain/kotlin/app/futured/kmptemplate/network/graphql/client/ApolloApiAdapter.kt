@@ -113,23 +113,15 @@ internal class ApolloApiAdapter(
     ): DATA {
         response.exception?.let { throw it }
 
-        response.data?.let { data ->
-            if (response.hasErrors()) {
-                if (throwOnPartialData) {
-                    throw NetworkError.CloudError(
-                        code = errorResponseParser.getErrorResponseCode(response),
-                        message = errorResponseParser.getErrorMessage(response),
-                    )
-                }
-                // Return partial data
-                return data
-            }
-            // Return complete data
+        val data = response.data
+        // Return complete data, or partial data unless the caller asked to throw on it.
+        if (data != null && !(response.hasErrors() && throwOnPartialData)) {
             return data
         }
 
-        // Non-compliant server, if data is null, there should be at least one error, or
-        // A GraphQL request error happened or a Graph field error bubbled up.
+        // Partial data and throwOnPartialData, or
+        // non-compliant server, if data is null, there should be at least one error, or
+        // a GraphQL request error happened or a Graph field error bubbled up.
         throw NetworkError.CloudError(
             code = errorResponseParser.getErrorResponseCode(response),
             message = errorResponseParser.getErrorMessage(response),
