@@ -10,7 +10,10 @@ import io.ktor.util.toMap
  * @param regex Regular expression that matches given deep link [uri].
  * @param uri Raw value of deeplink URI from which path and query parameters can be extracted.
  */
-internal data class DeepLink(val regex: Regex, val uri: String) {
+internal data class DeepLink(
+    val regex: Regex,
+    val uri: String,
+) {
 
     companion object {
         fun from(regex: Regex, uri: String): DeepLink? = if (regex.matches(uri)) {

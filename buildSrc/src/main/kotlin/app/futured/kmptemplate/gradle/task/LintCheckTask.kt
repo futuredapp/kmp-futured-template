@@ -29,7 +29,7 @@ open class LintCheckTask : DefaultTask() {
                 }
 
             project.subprojects
-                .filter { it.plugins.hasPlugin("io.gitlab.arturbosch.detekt") }
+                .filter { it.plugins.hasPlugin("dev.detekt") }
                 .forEach {
                     dependsOn("${it.path}:detekt")
                 }

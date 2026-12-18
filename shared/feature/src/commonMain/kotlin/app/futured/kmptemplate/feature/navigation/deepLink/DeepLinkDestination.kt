@@ -11,5 +11,7 @@ sealed class DeepLinkDestination {
 
     data object SecondScreen : DeepLinkDestination()
 
-    data class ThirdScreen(val argument: String) : DeepLinkDestination()
+    data class ThirdScreen(
+        val argument: String,
+    ) : DeepLinkDestination()
 }

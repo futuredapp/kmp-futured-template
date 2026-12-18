@@ -21,4 +21,6 @@ internal class CounterUseCase : FlowUseCase<CounterUseCaseArgs, Long> {
     }
 }
 
-internal data class CounterUseCaseArgs(val interval: Duration)
+internal data class CounterUseCaseArgs(
+    val interval: Duration,
+)

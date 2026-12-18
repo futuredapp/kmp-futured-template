@@ -27,10 +27,16 @@ sealed interface ProfileConfig {
     data object Profile : ProfileConfig
 
     @Serializable
-    data class Third(val args: ThirdScreenArgs) : ProfileConfig
+    data class Third(
+        val args: ThirdScreenArgs,
+    ) : ProfileConfig
 }
 
 sealed interface ProfileChild {
-    data class Profile(val screen: ProfileScreen) : ProfileChild
-    data class Third(val screen: ThirdScreen) : ProfileChild
+    data class Profile(
+        val screen: ProfileScreen,
+    ) : ProfileChild
+    data class Third(
+        val screen: ThirdScreen,
+    ) : ProfileChild
 }

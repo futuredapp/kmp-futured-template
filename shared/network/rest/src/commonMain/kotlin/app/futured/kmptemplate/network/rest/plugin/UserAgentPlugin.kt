@@ -8,7 +8,9 @@ import org.koin.core.annotation.Provided
 import org.koin.core.annotation.Single
 
 @Single
-internal class UserAgentPlugin(@Provided platform: Platform) : HttpClientPlugin {
+internal class UserAgentPlugin(
+    @Provided platform: Platform,
+) : HttpClientPlugin {
 
     private val userAgentString = with(platform) {
         listOf(

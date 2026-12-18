@@ -17,6 +17,7 @@ import kotlin.time.Instant
  *
  * @see DateTimeStringDesc
  */
+// reason: a factory named after the StringDesc it creates, like moko-resources' StringDesc.Resource()
 @Suppress("FunctionName")
 fun StringDesc.Companion.DateTime(instant: Instant, pattern: String): StringDesc = DateTimeStringDesc(instant, pattern)
 
@@ -54,4 +55,7 @@ fun Instant.desc(pattern: String) = StringDesc.Companion.DateTime(this, pattern)
  * See [Android docs](https://developer.android.com/reference/android/icu/text/SimpleDateFormat)
  * See [iOS docs](https://developer.apple.com/documentation/foundation/dateformatter)
  */
-expect class DateTimeStringDesc(instant: Instant, pattern: String) : StringDesc
+expect class DateTimeStringDesc(
+    instant: Instant,
+    pattern: String,
+) : StringDesc

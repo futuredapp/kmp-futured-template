@@ -23,8 +23,7 @@ interface AppComponentContext : ArkitektComponentContext<AppComponentContext>
 class DefaultAppComponentContext(
     componentContext: ComponentContext,
     override val navigationResultRegistry: NavigationResultRegistry,
-) :
-    AppComponentContext,
+) : AppComponentContext,
     LifecycleOwner by componentContext,
     StateKeeperOwner by componentContext,
     InstanceKeeperOwner by componentContext,

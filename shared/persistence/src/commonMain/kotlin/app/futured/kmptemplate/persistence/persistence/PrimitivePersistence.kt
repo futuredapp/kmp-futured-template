@@ -13,7 +13,9 @@ import org.koin.core.annotation.Single
  * [DataStore]-backed Persistence which allows storage and observing of persisted entities.
  */
 @Single
-internal class PrimitivePersistence(@Provided private val dataStore: DataStore<Preferences>) {
+internal class PrimitivePersistence(
+    @Provided private val dataStore: DataStore<Preferences>,
+) {
 
     suspend fun <T : Any> get(key: Preferences.Key<T>): T? = dataStore.data.firstOrNull()?.run {
         this[key]

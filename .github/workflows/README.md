@@ -13,6 +13,6 @@ If you need modifications, such as adding new environment variables, consider th
 
 ### 2. Configure workflow .yml files
 
-For each workflow configuration file, configure all environment variables marked with `TODO` comment.
+For each workflow configuration file, configure all environment variables marked with a `PROJECT-SETUP:` comment.
 
 For more details, visit the [Futured .github repository](https://github.com/futuredapp/.github) and [Futured Engineering Handbook](https://github.com/futuredapp/Engineering-Handbook).

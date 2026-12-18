@@ -19,7 +19,10 @@ import org.koin.core.annotation.Single
  * Uses [kotlinx.serialization] to serialize and deserialize objects into Strings.
  */
 @Single
-internal class JsonPersistence(@Provided private val dataStore: DataStore<Preferences>, @PersistenceJson private val json: Json) {
+internal class JsonPersistence(
+    @Provided private val dataStore: DataStore<Preferences>,
+    @PersistenceJson private val json: Json,
+) {
 
     private val logger = Logger.withTag("JsonPersistence")
 

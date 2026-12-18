@@ -1,5 +1,4 @@
 import app.futured.kmptemplate.gradle.task.LintCheckTask
-import io.gitlab.arturbosch.detekt.report.ReportMergeTask
 
 plugins {
     // Apply plugins at the top level but don't apply to this project
@@ -7,11 +6,9 @@ plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library) apply false
     alias(libs.plugins.android.test) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
-    alias(libs.plugins.detekt) apply false
     alias(libs.plugins.koin) apply false
 }
 
-tasks.register<LintCheckTask>("lintCheck")
-tasks.register<ReportMergeTask>("detektReportMerge") {
-    output.set(rootProject.layout.buildDirectory.file("reports/detekt/merged.xml"))
+tasks.register<LintCheckTask>("lintCheck") {
+    dependsOn(":konsistTest:test")
 }

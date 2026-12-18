@@ -15,7 +15,9 @@ internal interface ProfileNavHostNavigation :
     val stackNavigator: StackNavigation<ProfileConfig>
 }
 
-internal class ProfileNavHostNavigator(private val onNavigateToLogin: () -> Unit) : ProfileNavHostNavigation {
+internal class ProfileNavHostNavigator(
+    private val onNavigateToLogin: () -> Unit,
+) : ProfileNavHostNavigation {
     override val stackNavigator = StackNavigation<ProfileConfig>()
 
     override fun ProfileScreen.navigateToLogin() = onNavigateToLogin()

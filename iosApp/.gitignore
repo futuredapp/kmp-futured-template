@@ -47,3 +47,6 @@ fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
 fastlane/README.md
+
+# SwiftLint Remote Config Cache
+.swiftlint/RemoteConfigCache

@@ -15,9 +15,7 @@ koinCompilerPlugin = "1.0.1"
 kotlinx-coroutines = "1.10.2"
 kotlinx-immutableCollections = "0.4.0"
 kotlinx-dateTime = "0.7.1"
-ktlintGradlePlugin = "14.0.1"
-ktlint = "1.8.0"
-detektGradlePlugin = "1.23.8"
+futuredLint = "0.3.3"
 composeLint = "1.4.2"
 apollo = "5.0.0"
 ktorfit = "2.7.5" # Must be compatible with: `ksp`
@@ -32,6 +30,7 @@ datastore = "1.2.1"
 moko-resources = "0.26.3"
 baselineProfile = "1.5.0-alpha02"
 junit = "1.2.1"
+junit5 = "5.13.4"
 espressoCore = "3.6.1"
 uiautomator = "2.3.0"
 benchmarkMacroJunit4 = "1.4.1"
@@ -104,6 +103,12 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "j
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 androidx-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
 androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "benchmarkMacroJunit4" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit5" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+# Futured lint
+futured-lint-konsistRules = { module = "app.futured.lint:konsist-rules", version.ref = "futuredLint" }
 androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
 
 # Desugar
@@ -143,8 +148,7 @@ androidx-datastore-preferences-core = { group = "androidx.datastore", name = "da
 
 # Convention plugin dependencies
 gradlePlugin-kotlin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-gradlePlugin-ktlint = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle", version.ref = "ktlintGradlePlugin" }
-gradlePlugin-detekt = { group = "io.gitlab.arturbosch.detekt", name = "detekt-gradle-plugin", version.ref = "detektGradlePlugin" }
+gradlePlugin-futuredLint = { module = "app.futured.lint:gradle-plugin", version.ref = "futuredLint" }
 gradlePlugin-ksp = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
 
 [plugins]
@@ -162,7 +166,6 @@ moko-resources = { id = "dev.icerock.mobile.multiplatform-resources", version.re
 androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "baselineProfile" }
 google-services = { id = "com.google.gms.google-services", version.ref = "google-servicesPlugin" }
 firebase-distribution = { id = "com.google.firebase.appdistribution", version.ref = "google-firebaseAppDistributionPlugin" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detektGradlePlugin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 koin = { id = "io.insert-koin.compiler.plugin", version.ref = "koinCompilerPlugin" }
 
