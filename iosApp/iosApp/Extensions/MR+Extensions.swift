@@ -1,7 +1,8 @@
-// swiftlint:disable:this file_name
+// swiftlint:disable:this file_name - reason: the moko-resources bridge extends several MR resource types, so no single type names the file
 import KMP
 import SwiftUI
 
+// reason: capitalized so call sites read as a resource namespace, `Localizable.key.localized`
 // swiftlint:disable:next identifier_name
 let Localizable = MR.strings()
 
