@@ -85,15 +85,21 @@ var selectedTab: NavigationTab {
 ## Slot Binding Dismiss Actions
 
 Every Decompose slot binding used with `.sheet(item:)` or `.fullScreenCover(item:)` **must** call a KMP dismiss action in its setter — never leave it empty. Without this, SwiftUI swipe-to-dismiss does not notify KMP, leaving stale slot state.
+Call it only when SwiftUI writes `nil`: any other write (e.g. the dismiss half of a present→dismiss→present) is not a user dismissal.
 
 ```swift
 // In ComponentModel
 var sheetItem: DecomposeSlotItem<SomeSheetChild>? {
     get {
-        guard let child = _sheet.child else { return nil }
+        guard let child = _sheet.child else {
+            return nil
+        }
         return DecomposeSlotItem(id: ObjectIdentifier(child), instance: child.instance)
     }
-    set { // swiftlint:disable:this unused_setter_value
+    set {
+        guard newValue == nil else {
+            return
+        }
         actions.onSheetDismissed()
     }
 }

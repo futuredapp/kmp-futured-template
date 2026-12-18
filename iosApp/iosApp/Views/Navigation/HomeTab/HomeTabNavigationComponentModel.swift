@@ -20,10 +20,13 @@ final class HomeTabNavigationComponentModel: HomeTabNavigationComponentModelProt
             }
             return DecomposeSlotItem(id: ObjectIdentifier(child), instance: child.instance)
         }
-        // swiftlint:disable:next unused_setter_value
         set {
-            // SwiftUI sets this to nil on dismiss; we delegate to KMP
-            // instead of managing state locally.
+            // SwiftUI writes nil on an actual dismissal; we delegate it to KMP instead of managing
+            // state locally. Any other write (e.g. the dismiss half of a present→dismiss→present)
+            // must not be reported to KMP as a user dismissal.
+            guard newValue == nil else {
+                return
+            }
             actions.onSheetDismissed()
         }
     }
