@@ -68,6 +68,7 @@ internal interface ApiManager {
      * Executes [operation], wrapping result in [NetworkResult].
      * Rethrows any [CancellationException] as is. This is a standard way of handling cancellation in coroutines.
      */
+    // reason: any failure of the operation becomes NetworkError.UnknownError; cancellation is rethrown first
     @Suppress("TooGenericExceptionCaught")
     private suspend fun <DATA> runWrapping(operation: suspend () -> DATA): NetworkResult<DATA> = try {
         NetworkResult.Success(operation())

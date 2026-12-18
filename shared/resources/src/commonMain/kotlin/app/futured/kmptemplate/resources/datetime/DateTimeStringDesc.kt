@@ -17,6 +17,7 @@ import kotlin.time.Instant
  *
  * @see DateTimeStringDesc
  */
+// reason: a factory named after the StringDesc it creates, like moko-resources' StringDesc.Resource()
 @Suppress("FunctionName")
 fun StringDesc.Companion.DateTime(instant: Instant, pattern: String): StringDesc = DateTimeStringDesc(instant, pattern)
 
