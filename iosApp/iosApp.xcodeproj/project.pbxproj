@@ -250,7 +250,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if test -d \"/opt/homebrew/bin/\"; then\n  PATH=\"/opt/homebrew/bin/:${PATH}\"\nfi\n\nexport PATH\n\nif which swiftlint >/dev/null; then\n    swiftlint --fix\n    swiftlint\nelse\n    echo \"error: SwiftLint not installed, run: brew install swiftlint\"\nfi\n";
+			shellScript = "# futured-lint: SwiftLint Run Script\nif test -d \"/opt/homebrew/bin/\"; then\n  PATH=\"/opt/homebrew/bin/:${PATH}\"\nfi\nexport PATH\n\nif ! which swiftlint >/dev/null; then\n  echo \"error: SwiftLint not installed, run: brew install swiftlint\"\n  exit 1\nfi\n\n# The folder with .swiftlint.yml. SwiftLint lints this folder and reads its baseline from here.\ncd \"${SRCROOT}\" || exit 1\nif [ ! -f .swiftlint.yml ]; then\n  echo \"error: No .swiftlint.yml in $(pwd). Set the cd in this Run Script to the folder that has it.\"\n  exit 1\nfi\n\nbaseline=\"\"\nif [ -f swiftlint-baseline.json ]; then\n  baseline=\"--baseline swiftlint-baseline.json\"\nfi\n\n# SwiftLint passes everything with its default config when it cannot load the Futured config.\noutput=\"$(swiftlint lint $baseline 2>&1)\"\nstatus=$?\necho \"$output\"\nif echo \"$output\" | grep -q \"Falling back to default configuration\"; then\n  echo \"error: SwiftLint could not load the Futured config. Check the parent_config URL in .swiftlint.yml and the network.\"\n  exit 1\nfi\nexit $status\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

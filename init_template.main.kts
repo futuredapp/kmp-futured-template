@@ -32,6 +32,7 @@ renameGradleSubproject("shared/network/rest", appPackageName)
 renameGradleSubproject("shared/persistence", appPackageName)
 renameGradleSubproject("shared/platform", appPackageName)
 renameGradleSubproject("shared/resources", appPackageName)
+renameGradleSubproject("konsistTest", appPackageName)
 
 findAndReplaceInFileTree(
     parent = Path.of("shared/arkitekt-decompose"),
@@ -144,6 +145,7 @@ if (confirmBuild()) {
 fun renameGradleSubproject(subproject: String, appPackage: String) {
     val sourceSets = listOf(
         Path.of("$subproject/src/main/kotlin"),
+        Path.of("$subproject/src/test/kotlin"),
         Path.of("$subproject/src/commonMain/kotlin"),
         Path.of("$subproject/src/commonTest/kotlin"),
         Path.of("$subproject/src/androidMain/kotlin"),

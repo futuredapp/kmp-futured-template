@@ -1,3 +1,11 @@
+# >>> futured-lint: managed by app.futured.lint (./gradlew futuredLintSync), do not edit inside >>>
+# Futured team ktlint configuration.
+# Based on futuredapp/ftrd-coding-agent-kmp-template .editorconfig.
+# The Gradle plugin carries this block, and ./gradlew futuredLintSync writes it into a project's .editorconfig
+# between marker lines.
+# Project overrides go below the block; for ktlint the later section wins.
+root = true
+
 [**/build/generated/**]
 ktlint = disabled
 
@@ -30,4 +38,8 @@ ktlint_standard_no-empty-first-line-in-class-body = disabled
 ktlint_standard_no-blank-line-in-list = disabled
 ktlint_standard_blank-line-before-declaration = disabled
 ktlint_standard_annotation = disabled
+# reason: a blank line between every branch of a multiline `when` spreads it out without making it clearer.
+ktlint_standard_blank-line-between-when-conditions = disabled
+ktlint_class_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = 1
 ktlint_function_naming_ignore_when_annotated_with = Composable
+# <<< futured-lint <<<
