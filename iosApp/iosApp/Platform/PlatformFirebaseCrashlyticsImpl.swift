@@ -3,16 +3,16 @@ import KMP
 
 final class PlatformFirebaseCrashlyticsImpl: PlatformFirebaseCrashlytics {
 
-    // TODO uncomment when FirebaseCrashlytics is added as dependency
+    // PROJECT-SETUP: uncomment when FirebaseCrashlytics is added as dependency
     // private final let crashlytics: Crashlytics = Crashlytics.crashlytics()
 
     func logMessage(message: String) {
-        // TODO uncomment when FirebaseCrashlytics is added as dependency
+        // PROJECT-SETUP: uncomment when FirebaseCrashlytics is added as dependency
         // crashlytics.log(message)
     }
 
     func sendNonFatalException(nsException: NSException) {
-        // TODO uncomment when FirebaseCrashlytics is added as dependency
+        // PROJECT-SETUP: uncomment when FirebaseCrashlytics is added as dependency
         // crashlytics.record(exceptionModel: nsException.asNonFatalExceptionModel())
     }
 
@@ -24,7 +24,7 @@ final class PlatformFirebaseCrashlyticsImpl: PlatformFirebaseCrashlytics {
     }
 }
 
-// TODO PROJECT-SETUP uncomment when FirebaseCrashlytics is added as dependency
+// PROJECT-SETUP: uncomment when FirebaseCrashlytics is added as dependency
 // extension NSException {
 //
 //    /**

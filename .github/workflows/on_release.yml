@@ -11,7 +11,7 @@ jobs:
     with:
       kmp_swift_package_integration: true
       kmp_swift_package_path: iosApp/shared/KMP
-      # TODO PROJECT-SETUP verify product flavor configuration
+      # PROJECT-SETUP: verify product flavor configuration
       # Specifies API environment for KMP build.
       # One of [dev|prod] as per configuration of Buildkonfig plugin in :shared:network:* Gradle module.
       kmp_swift_package_flavor: prod
@@ -27,18 +27,18 @@ jobs:
     with:
       VERSION_NAME: ${{ github.event.release.tag_name }}
       BUNDLE_GRADLE_TASK: bundleRelease
-      # TODO PROJECT-SETUP This has to be applicationId
+      # PROJECT-SETUP: This has to be applicationId
       GOOGLE_PLAY_APPLICATION_ID: app.futured.kmptemplate.android
       GOOGLE_PLAY_WHATSNEW_DIRECTORY: androidApp/whatsnew
-      # TODO PROJECT-SETUP verify product flavor configuration
+      # PROJECT-SETUP: verify product flavor configuration
       # Specifies API environment for KMP build.
       # One of [dev|prod] as per configuration of Buildkonfig plugin in :shared:network:* Gradle module.
       KMP_FLAVOR: prod
     secrets:
-      # TODO PROJECT-SETUP Set up `ANDROID_RELEASE_KEYSTORE_PASSWORD` secret for this GitHub repository
-      # TODO PROJECT-SETUP Set up `ANDROID_RELEASE_KEY_PASSWORD` secret for this GitHub repository
-      # TODO PROJECT-SETUP Set up `ANDROID_RELEASE_KEY_ALIAS` secret for this GitHub repository
-      # TODO PROJECT-SETUP Set up `GOOGLE_PLAY_PUBLISH_SERVICE_ACCOUNT` as plaintext JSON for this GitHub repository
+      # PROJECT-SETUP: Set up `ANDROID_RELEASE_KEYSTORE_PASSWORD` secret for this GitHub repository
+      # PROJECT-SETUP: Set up `ANDROID_RELEASE_KEY_PASSWORD` secret for this GitHub repository
+      # PROJECT-SETUP: Set up `ANDROID_RELEASE_KEY_ALIAS` secret for this GitHub repository
+      # PROJECT-SETUP: Set up `GOOGLE_PLAY_PUBLISH_SERVICE_ACCOUNT` as plaintext JSON for this GitHub repository
       SIGNING_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
       SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
       SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
