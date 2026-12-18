@@ -95,10 +95,12 @@ set up, incl. navigation and some API calls.
 
 ## Used Tools
 
-- Code style - **[ktlint](https://ktlint.github.io/)**, *
-  *[detekt](https://arturbosch.github.io/detekt/)**, *
-  *[Android lint](http://tools.android.com/tips/lint)**, *
-  *[Danger](https://github.com/futuredapp/danger)**
+- Code style - **[Futured lint](https://github.com/futuredapp/ftrd-coding-agent-lint-rules)**: shared
+  team config for **[ktlint](https://pinterest.github.io/ktlint/)**, **[detekt](https://detekt.dev/)**,
+  **[Konsist](https://docs.konsist.lemonappdev.com/)** and **[SwiftLint](https://github.com/realm/SwiftLint)**,
+  plus **[Android lint](https://developer.android.com/studio/write/lint)** and
+  **[Danger](https://github.com/futuredapp/danger)**. Project overrides, each with its reason, go to
+  `.editorconfig` (below the team block), `config/lint-overrides.yml`, `konsistTest` and `iosApp/.swiftlint.yml`.
 - Kotlin -> Swift interop - **[skie](https://skie.touchlab.co/)**
 
 ### ~~Test accounts~~
@@ -114,8 +116,8 @@ This project complies with ~~Standard (F0), High (F1), Highest (F2)~~ security s
 ## Gradle tasks
 
 1. `clean` - Remove all `build` folders
-2. `lintCheck` - Run `ktlint`, `detekt` checks. The same runs on CI.
-3. `ktlintFormat` - Reformat source code according to ktlint rules.
+2. `lintCheck` - Run `ktlint`, `detekt`, Android lint and Konsist checks. The same runs on CI.
+3. `lintFormat` - Reformat source code according to ktlint rules, then run `lintCheck`.
 4. `assembleAndCopyDebugSwiftPackage` - Assemble debug KMP XCFramework and copy it into local iOS
    Swift Package as dependency. (This task shouldn't be used directly, build the KMP target in
    Xcode, instead.)
